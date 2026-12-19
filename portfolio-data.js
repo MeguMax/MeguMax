@@ -85,37 +85,46 @@ window.PORTFOLIO = {
       ],
       "cover": "assets/portfolio/upwork-cover-v2.png",
       "architecture": "assets/portfolio/upwork-architecture.svg",
+      "architectureSize": [1400, 795],
       "screenshots": [
         {
           "src": "assets/portfolio/upwork-work-profile-full-app-synthetic.png",
+          "size": [1440, 1768],
           "caption": "Actual full application interface with synthetic data: a work profile and its pinned preparation policies."
         },
         {
           "src": "assets/portfolio/upwork-jobs-list-demo.png",
+          "size": [65536, 4292542531],
           "caption": "Actual current Jobs interface with synthetic data: saved job records, preparation state and explicit review steps."
         },
         {
           "src": "assets/portfolio/upwork-jobs-workspace-demo.png",
+          "size": [65536, 4292542531],
           "caption": "Actual current operator workspace with synthetic portfolio data: job discovery and preparation state. No live accounts or external actions."
         },
         {
           "src": "assets/portfolio/upwork-portfolio-library-demo.png",
+          "size": [65536, 4292542531],
           "caption": "Actual current portfolio library with synthetic cases and evidence boundaries. No live client records."
         },
         {
           "src": "assets/portfolio/upwork-dashboard-demo.png",
+          "size": [65536, 4292542531],
           "caption": "Actual current dashboard with synthetic workflow data. Displayed counts are demonstration values."
         },
         {
           "src": "assets/portfolio/upwork-job-workflow-states-synthetic.png",
+          "size": [1280, 1130],
           "caption": "Actual job-list renderer with synthetic workflow states; draft, review and delivery states remain distinct."
         },
         {
           "src": "assets/portfolio/upwork-chat-exact-recipient-review-synthetic.png",
+          "size": [1280, 1811],
           "caption": "Actual chat component with synthetic participants and an explicit recipient-review step."
         },
         {
           "src": "assets/portfolio/upwork-renderer-demo.png",
+          "size": [65536, 4292542531],
           "caption": "Actual original-result component with synthetic portfolio data, separate from human corrections."
         }
       ],
@@ -199,57 +208,71 @@ window.PORTFOLIO = {
       ],
       "cover": "assets/portfolio/mifile-cover-v2.png",
       "architecture": "assets/portfolio/mifile-architecture.svg",
+      "architectureSize": [1400, 850],
       "screenshots": [
         {
           "src": "assets/portfolio/mifile-case-assignment-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: several independent cases share one intake email while unassigned supporting PDFs remain visible for review."
         },
         {
           "src": "assets/portfolio/mifile-review-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: document preview and guided package corrections."
         },
         {
           "src": "assets/portfolio/mifile-bulk-document-move-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: moving selected supporting PDFs to another case preserves original OneDrive files and requires review of both packages."
         },
         {
           "src": "assets/portfolio/mifile-fields-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: extracted fields retain visible source labels and manual review controls."
         },
         {
           "src": "assets/portfolio/mifile-progress-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: background preparation checkpoints and document verification progress. This is not a real court submission."
         },
         {
           "src": "assets/portfolio/mifile-recognition-recovery-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: bounded document-recognition retries stop with an actionable review state."
         },
         {
           "src": "assets/portfolio/mifile-editable-pdf-demo.png",
+          "size": [1314, 1700],
           "caption": "Generated editable-PDF example rendered for inspection. All populated parties and contact details are fictional QA data; do not file."
         },
         {
           "src": "assets/portfolio/mifile-court-rule-demo.png",
+          "size": [802, 390],
           "caption": "Actual application UI with synthetic QA data: versioned court rules preserve existing manual document choices."
         },
         {
           "src": "assets/portfolio/mifile-document-retry-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: a simulated download timeout is visible alongside bounded retry status and actionable corrections."
         },
         {
           "src": "assets/portfolio/mifile-ocr-source-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: the operator can distinguish OCR-derived source fields and cross-check completion from later preparation or submission state."
         },
         {
           "src": "assets/portfolio/mifile-notification-review-demo.png",
+          "size": [1440, 1000],
           "caption": "Actual application UI with synthetic QA data: uncertain notification delivery stays separate from the saved preparation package and prompts inbox review before retry."
         },
         {
           "src": "assets/portfolio/mifile-dc508-output-demo.png",
+          "size": [1314, 1700],
           "caption": "Rendered generated PDF with fictional QA fields. A template-output example, not a real legal record or filing."
         },
         {
           "src": "assets/portfolio/mifile-mc202-output-demo.png",
+          "size": [1314, 1700],
           "caption": "Rendered generated PDF with fictional QA fields, visibly labelled QA TEST - DO NOT FILE."
         }
       ],
@@ -321,13 +344,16 @@ window.PORTFOLIO = {
       ],
       "cover": "assets/portfolio/patientnow-cover-v2.png",
       "architecture": "assets/portfolio/patientnow-architecture.svg",
+      "architectureSize": [1400, 850],
       "screenshots": [
         {
           "src": "assets/portfolio/patientnow-guide-permissions-excerpt.png",
+          "size": [827, 1170],
           "caption": "Excerpt from the 24 October 2026 deployment guide: scoped configuration and account-specific setup. Documentation example, not a live system capture."
         },
         {
           "src": "assets/portfolio/patientnow-guide-acceptance-excerpt.png",
+          "size": [827, 1170],
           "caption": "Excerpt from the 24 October 2026 deployment guide: acceptance checks for cancellation, refunds, provider calendars and blocked time. These are test instructions, not a claim that each live check has passed."
         }
       ],
