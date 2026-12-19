@@ -1,14 +1,16 @@
 # More selected work
 
-## LeafSplit — AI model development
+## LeafSplit · Learning from few examples
 
-**Backend Lead · October 2026–Present**
+**Backend Lead, Core Team · October 2026–Present**
 
-I work with the LeafSplit team on AI model development, training experiments and evaluation. My work includes experimental tooling, automated checks and comparisons with baseline models, with an emphasis on reproducible results.
+I implemented training and batch inference in PyTorch and built repeatable comparisons with 12 baselines across 29 tabular and text tasks. In a separate transfer experiment, I evaluated the same model on 14 held-out tasks without retraining it.
 
-**Tools:** Python, NumPy, PyTorch experiments.
+For each of two label budgets I ran 20 draws per task. The same training examples and evaluation rows went to every method. Each method therefore went through 1,160 matched trials. I tracked macro average precision, balanced accuracy and runtime.
 
-Team contribution. Public workflow only; private model architecture and benchmark results are not disclosed.
+Team research. I packaged a trained classifier for offline CPU use and tested model loading, gradient flow and batch independence.
+
+**Tools:** Python, PyTorch, NumPy, pandas, scikit-learn, RDKit, pytest.
 
 ## Candidate Management Dashboard
 

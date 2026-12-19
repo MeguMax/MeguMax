@@ -2,37 +2,37 @@ window.PORTFOLIO = {
   "updated": "19 December 2026",
   "profile": {
     "name": "Artem Serdiuk",
-    "title": "Backend & Full-Stack Engineer",
+    "title": "Full-Stack Software Engineer",
     "email": "artom.serdyuk.600@gmail.com",
     "github": "https://github.com/MeguMax",
     "linkedin": "https://www.linkedin.com/in/artem-serdiuk-4a3a15334/",
     "upwork": "https://www.upwork.com/freelancers/~014b478981bfacdaf1",
     "portfolio": "https://github.com/MeguMax/MeguMax",
-    "location": "Ukraine",
+    "location": "Poznań, Poland",
     "education": "Software Engineering, Kherson National Technical University · expected graduation 2027",
-    "availability": "Remote from Ukraine; open to discussing relocation within Europe."
+    "availability": "Poznań, Poland · Authorized to work in Poland · Open to remote, hybrid and on-site roles."
   },
   "featured": [
     {
       "id": "upwork",
-      "title": "Agency Assistant: AI sales platform for an Upwork agency",
-      "eyebrow": "Upwork sales workflow",
-      "summary": "I built and run the internal platform an Upwork agency uses for its sales work. It finds matching jobs, assesses them with AI, prepares proposal drafts from approved project evidence, sends reviewed proposals through Upwork and keeps client conversations in one inbox.",
-      "problem": "A small sales team has to watch several saved searches, decide which jobs are worth the Connects, write a letter that cites real work, send it from the right account and notice when a client answers. Job details change while a draft is being prepared, and a duplicated or misdirected proposal costs money and reputation. The team needs to see what each draft was based on, keep their corrections when a background task finishes and know whether a proposal was delivered.",
-      "benefit": "New jobs arrive from scanners and email alerts already assessed, each with a written reason and a draft that points to the project records behind its claims. A reviewer edits the text and sends it in one step, and manual corrections stay separate from the original AI output. Client replies appear in a shared inbox with a Telegram notice; the same screen offers reply drafts and follow-up plans. If preparation stops or a send cannot be confirmed, the job shows that state and waits for a person instead of being retried. The owner follows the funnel from job found to contract in a report fed by the platform.",
+      "title": "Agency Assistant",
+      "eyebrow": "AI-assisted sales operations",
+      "summary": "I built and run an Upwork agency’s internal sales platform. It finds opportunities, checks whether the work matches the team’s experience and prepares a proposal for review. The sales team can check sources, edit a draft and follow client conversations in one inbox.",
+      "problem": "The agency works across several profiles. A reviewer needs to know which account will send the proposal and which past project supports each claim. Sending twice costs money, and a timeout can leave the result unclear.",
+      "benefit": "A reviewer can trace a draft back to its sources and keep manual edits while new data arrives. The system checks delivery with Upwork and blocks a second attempt if the outcome is unclear. The team can follow replies in a shared inbox and track the sales pipeline in Looker Studio.",
       "benefitLabel": "Practical benefit",
-      "role": "Independent developer — backend, operator UI, integrations, analytics warehouse, testing, releases and production support",
+      "role": "Sole developer covering backend services, operator interfaces, analytics, releases and production support",
       "stack": [
         "JavaScript ES modules",
         "Node.js 20+",
-        "Express5",
+        "Express 5",
         "PostgreSQL/pg",
-        "React",
+        "React (search management)",
         "TypeScript",
         "Vite",
         "Upwork GraphQL API",
         "Model Context Protocol SDK",
-        "OAuth2.1/PKCE",
+        "OAuth with PKCE",
         "OpenAI Responses API",
         "Zod/JSON Schema",
         "Telegram Bot API",
@@ -72,11 +72,11 @@ window.PORTFOLIO = {
         },
         {
           "title": "Keep memory and the event loop bounded as data grows",
-          "text": "The saved state grew to hundreds of megabytes, and code that read or rewrote all of it stalled requests and could exhaust the heap. I replaced those paths with scoped reads and writes that touch one record and an allow-list of fields inside a single transaction. A log line names any caller that still loads everything, and a stall watcher with CPU profiles found a background poll that blocked the server every 35 seconds."
+          "text": "As the dataset grew, loading the whole application state for an edit could block other requests. I narrowed frequent reads and writes to the records and fields each screen needed, kept revision checks inside transactions, and logged remaining full reads. CPU profiling also exposed a background poll that kept rechecking unchanged drafts."
         },
         {
           "title": "Keep analytics apart from the application",
-          "text": "Reporting runs on a separate PostgreSQL service with raw, core and report layers, so analytical queries never compete with the application. Hourly and nightly jobs load proposals and jobs through a read-only export route and contracts and payments from Upwork; history back to 2024 was loaded and verified. A read-only role over TLS serves a Looker Studio report: the funnel by month, scanner, freelancer and source, AI versus manual qualification, contracts and revenue."
+          "text": "I restored a 17-month gap in the agency’s sales history and checked overlapping records for duplicates. A separate PostgreSQL warehouse imports updates hourly and powers a Looker Studio report covering more than 10,000 historical proposals from the agency’s different sources."
         },
         {
           "title": "Release in small steps with a way back",
@@ -121,28 +121,28 @@ window.PORTFOLIO = {
       ],
       "validation": [
         {
-          "title": "6,054 passing tests",
-          "text": "Local run of the main suite dated 19 December 2026, 6,055 tests in total. The earlier saved run of 6 November 2026 recorded 5,388 passing tests."
+          "title": "Team Review in 1.5 seconds",
+          "text": "On 12 December 2026 the view returned the same data in 1.5 seconds after targeted reads replaced full-state loading. Earlier measurements were 17.5–19.3 seconds."
         },
         {
-          "title": "200+ logged production deploys in 15 days",
-          "text": "Between 5 and 19 December 2026 the deploy log records more than 200 numbered steps with what changed and how it was checked. In the later steps a restart reported healthy in about eight seconds."
+          "title": "Drafts and delivery",
+          "text": "By 19 December 2026 the platform had logged over 12,000 jobs. It recorded about 3,900 preparation runs since 23 October and verified 88 submissions through Upwork."
         },
         {
-          "title": "In daily use by the agency",
-          "text": "As of 19 December 2026 the platform had recorded 12,000+ job postings and about 3,900 AI preparation runs since 23 October, and 88 proposals had been delivered with the result verified by reading it back from Upwork. These are internal records, not outcome claims."
+          "title": "Regression testing",
+          "text": "I tested interrupted submissions, repeated clicks and concurrent edits. Storage tests run against an isolated PostgreSQL instance. The development and production branches have separate test suites."
         },
         {
-          "title": "A bounded performance experiment",
-          "text": "For one saved record, payload size changed from 545,987 to 71,343 bytes. Median read time changed from 2,300.4 to 1,325.7 ms across three GET requests before and after. This is a single-record comparison, not a production-wide benchmark."
+          "title": "Releases and recovery",
+          "text": "For production changes I checked the current version, prepared backups and rollback scripts, and verified the changed behavior after deployment."
         }
       ],
-      "boundary": "Proposals leave only through Upwork's own interfaces. A person reviews each one, except on one email-alert route where the team approved automatic sending under fixed rules; automatic sending per scanner is built but switched off. A prepared package, an acknowledged request and an independently verified remote result remain separate states. Shared operator authentication and a single application instance with process-local coordination are current architectural constraints. Win rates and revenue are not claimed.",
+      "boundary": "Reviewers approve submissions, with one rules-based exception for email alerts. When a request is acknowledged, the application checks Upwork separately to verify delivery. The service runs on a single application instance.",
       "source": {
         "href": "https://github.com/MeguMax/MeguMax/blob/main/case-studies/integration-platform.md",
         "label": "Read the engineering case"
       },
-      "sourceNote": "Application source is private. This public case describes a sanitized architecture; screenshots use synthetic data.",
+      "sourceNote": "Private application. Screenshots use synthetic data. Measurements refer to the specific checks described here.",
       "md": "integration-platform.md"
     },
     {
@@ -353,17 +353,21 @@ window.PORTFOLIO = {
   "additional": [
     {
       "id": "leafsplit",
-      "title": "LeafSplit — AI model development",
-      "role": "Backend Lead · October 2026–Present",
-      "summary": "I work with the LeafSplit team on AI model development, training experiments and evaluation. My work includes experimental tooling, automated checks and comparisons with baseline models, with an emphasis on reproducible results.",
+      "title": "LeafSplit · Learning from few examples",
+      "role": "Backend Lead, Core Team · October 2026–Present",
+      "summary": "I implemented training and batch inference in PyTorch and built repeatable comparisons with 12 baselines across 29 tabular and text tasks. In a separate transfer experiment, I evaluated the same model on 14 held-out tasks without retraining it.",
       "stack": [
         "Python",
+        "PyTorch",
         "NumPy",
-        "PyTorch experiments"
+        "pandas",
+        "scikit-learn",
+        "RDKit",
+        "pytest"
       ],
       "category": "Research",
       "link": null,
-      "scope": "Team contribution. Public workflow only; private model architecture and benchmark results are not disclosed."
+      "scope": "Team research. I packaged a trained classifier for offline CPU use and tested model loading, gradient flow and batch independence."
     },
     {
       "id": "candidate-dashboard",

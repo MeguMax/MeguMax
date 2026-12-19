@@ -1,6 +1,6 @@
-# Client portfolio — all 19 Upwork entries
+# Client portfolio
 
-These entries retain their original source links. Similar workflows are presented separately because they are separate published portfolio records; this is not a count of new backend systems.
+Each example links to the original Upwork entry.
 
 ## Notion to GoHighLevel contact sync
 

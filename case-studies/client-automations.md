@@ -22,6 +22,4 @@ I customized GoHighLevel interfaces with JavaScript and CSS to improve navigatio
 
 My [public Upwork portfolio](https://www.upwork.com/freelancers/~014b478981bfacdaf1) includes the project descriptions and client feedback behind these examples.
 
-On **4 November 2026**, my personal Upwork profile displayed **100% Job Success, $6K+ total earnings, 3 total jobs and 180 total hours**.
-
 [Back to my engineering portfolio](../README.md)

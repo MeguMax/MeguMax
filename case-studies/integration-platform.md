@@ -1,24 +1,24 @@
-# Agency Assistant: AI sales platform for an Upwork agency
+# Agency Assistant
 
-Upwork sales workflow
+AI-assisted sales operations
 
 ![Conceptual illustration](../assets/portfolio/upwork-cover-v2.png)
 
-I built and run the internal platform an Upwork agency uses for its sales work. It finds matching jobs, assesses them with AI, prepares proposal drafts from approved project evidence, sends reviewed proposals through Upwork and keeps client conversations in one inbox.
+I built and run an Upwork agency’s internal sales platform. It finds opportunities, checks whether the work matches the team’s experience and prepares a proposal for review. The sales team can check sources, edit a draft and follow client conversations in one inbox.
 
 ## User problem
 
-A small sales team has to watch several saved searches, decide which jobs are worth the Connects, write a letter that cites real work, send it from the right account and notice when a client answers. Job details change while a draft is being prepared, and a duplicated or misdirected proposal costs money and reputation. The team needs to see what each draft was based on, keep their corrections when a background task finishes and know whether a proposal was delivered.
+The agency works across several profiles. A reviewer needs to know which account will send the proposal and which past project supports each claim. Sending twice costs money, and a timeout can leave the result unclear.
 
 ## Practical benefit
 
-New jobs arrive from scanners and email alerts already assessed, each with a written reason and a draft that points to the project records behind its claims. A reviewer edits the text and sends it in one step, and manual corrections stay separate from the original AI output. Client replies appear in a shared inbox with a Telegram notice; the same screen offers reply drafts and follow-up plans. If preparation stops or a send cannot be confirmed, the job shows that state and waits for a person instead of being retried. The owner follows the funnel from job found to contract in a report fed by the platform.
+A reviewer can trace a draft back to its sources and keep manual edits while new data arrives. The system checks delivery with Upwork and blocks a second attempt if the outcome is unclear. The team can follow replies in a shared inbox and track the sales pipeline in Looker Studio.
 
 ## Implementation
 
-**My role:** Independent developer — backend, operator UI, integrations, analytics warehouse, testing, releases and production support
+**My role:** Sole developer covering backend services, operator interfaces, analytics, releases and production support
 
-**Technology:** JavaScript ES modules, Node.js 20+, Express5, PostgreSQL/pg, React, TypeScript, Vite, Upwork GraphQL API, Model Context Protocol SDK, OAuth2.1/PKCE, OpenAI Responses API, Zod/JSON Schema, Telegram Bot API, IMAP email intake, Looker Studio, HTML/CSS and vanilla JavaScript, Docker.
+**Technology:** JavaScript ES modules, Node.js 20+, Express 5, PostgreSQL/pg, React (search management), TypeScript, Vite, Upwork GraphQL API, Model Context Protocol SDK, OAuth with PKCE, OpenAI Responses API, Zod/JSON Schema, Telegram Bot API, IMAP email intake, Looker Studio, HTML/CSS and vanilla JavaScript, Docker.
 
 ## Architecture
 
@@ -58,11 +58,11 @@ Used transactional PostgreSQL updates, a locked metadata row and revision-aware 
 
 ### Keep memory and the event loop bounded as data grows
 
-The saved state grew to hundreds of megabytes, and code that read or rewrote all of it stalled requests and could exhaust the heap. I replaced those paths with scoped reads and writes that touch one record and an allow-list of fields inside a single transaction. A log line names any caller that still loads everything, and a stall watcher with CPU profiles found a background poll that blocked the server every 35 seconds.
+As the dataset grew, loading the whole application state for an edit could block other requests. I narrowed frequent reads and writes to the records and fields each screen needed, kept revision checks inside transactions, and logged remaining full reads. CPU profiling also exposed a background poll that kept rechecking unchanged drafts.
 
 ### Keep analytics apart from the application
 
-Reporting runs on a separate PostgreSQL service with raw, core and report layers, so analytical queries never compete with the application. Hourly and nightly jobs load proposals and jobs through a read-only export route and contracts and payments from Upwork; history back to 2024 was loaded and verified. A read-only role over TLS serves a Looker Studio report: the funnel by month, scanner, freelancer and source, AI versus manual qualification, contracts and revenue.
+I restored a 17-month gap in the agency’s sales history and checked overlapping records for duplicates. A separate PostgreSQL warehouse imports updates hourly and powers a Looker Studio report covering more than 10,000 historical proposals from the agency’s different sources.
 
 ### Release in small steps with a way back
 
@@ -104,16 +104,14 @@ Actual original-result component with synthetic portfolio data, separate from hu
 
 ## Validation and scope
 
-- **6,054 passing tests.** Local run of the main suite dated 19 December 2026, 6,055 tests in total. The earlier saved run of 6 November 2026 recorded 5,388 passing tests.
-- **200+ logged production deploys in 15 days.** Between 5 and 19 December 2026 the deploy log records more than 200 numbered steps with what changed and how it was checked. In the later steps a restart reported healthy in about eight seconds.
-- **In daily use by the agency.** As of 19 December 2026 the platform had recorded 12,000+ job postings and about 3,900 AI preparation runs since 23 October, and 88 proposals had been delivered with the result verified by reading it back from Upwork. These are internal records, not outcome claims.
-- **A bounded performance experiment.** For one saved record, payload size changed from 545,987 to 71,343 bytes. Median read time changed from 2,300.4 to 1,325.7 ms across three GET requests before and after. This is a single-record comparison, not a production-wide benchmark.
+- **Team Review in 1.5 seconds.** On 12 December 2026 the view returned the same data in 1.5 seconds after targeted reads replaced full-state loading. Earlier measurements were 17.5–19.3 seconds.
+- **Drafts and delivery.** By 19 December 2026 the platform had logged over 12,000 jobs. It recorded about 3,900 preparation runs since 23 October and verified 88 submissions through Upwork.
+- **Regression testing.** I tested interrupted submissions, repeated clicks and concurrent edits. Storage tests run against an isolated PostgreSQL instance. The development and production branches have separate test suites.
+- **Releases and recovery.** For production changes I checked the current version, prepared backups and rollback scripts, and verified the changed behavior after deployment.
 
-Proposals leave only through Upwork's own interfaces. A person reviews each one, except on one email-alert route where the team approved automatic sending under fixed rules; automatic sending per scanner is built but switched off. A prepared package, an acknowledged request and an independently verified remote result remain separate states. Shared operator authentication and a single application instance with process-local coordination are current architectural constraints. Win rates and revenue are not claimed.
+Reviewers approve submissions, with one rules-based exception for email alerts. When a request is acknowledged, the application checks Upwork separately to verify delivery. The service runs on a single application instance.
 
-Application source is private. This public case describes a sanitized architecture; screenshots use synthetic data.
-
-Test, deploy and usage figures are dated records.
+Private application. Screenshots use synthetic data. Measurements refer to the specific checks described here.
 
 [All selected work](../README.md) · [Visual portfolio](../index.html)
 

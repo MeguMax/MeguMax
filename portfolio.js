@@ -68,7 +68,7 @@
   document.querySelector('#filters').innerHTML = categoryOrder.map((category, index) => `<button type="button" data-filter="${escape(category)}" aria-pressed="${index === 0}">${escape(category)}</button>`).join('');
   document.querySelector('#additional-projects').innerHTML = additional.map(item => {
     const href = safeUrl(item.link);
-    return `<article class="additional-card" data-category="${escape(item.category)}"><span class="eyebrow">${escape(item.category)}</span><h3>${escape(item.title)}</h3><p class="card-role">${escape(item.role)}</p><p class="card-summary">${escape(item.summary)}</p>${tags(item.stack)}${item.scope ? `<p class="scope">${escape(item.scope)}</p>` : ''}${href ? `<a href="${escape(href)}">View project ↗</a>` : ''}</article>`;
+    return `<article id="${safeId(item.id, 'more-project')}" class="additional-card" data-category="${escape(item.category)}"><span class="eyebrow">${escape(item.category)}</span><h3>${escape(item.title)}</h3><p class="card-role">${escape(item.role)}</p><p class="card-summary">${escape(item.summary)}</p>${tags(item.stack)}${item.scope ? `<p class="scope">${escape(item.scope)}</p>` : ''}${href ? `<a href="${escape(href)}">View project ↗</a>` : ''}</article>`;
   }).join('');
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
     document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -160,7 +160,7 @@
     });
     const visible = allClientsVisible ? matches : matches.slice(0, initialClientCount);
     clientGrid.innerHTML = visible.map(({ item, index }) => clientCard(item, index)).join('');
-    clientCount.textContent = `Showing ${visible.length} of ${matches.length} ${terms.length || selectedClientCategory !== 'All' ? 'matching ' : ''}published entries${matches.length !== clientWork.length ? ` · ${clientWork.length} in the full collection` : ''}`;
+    clientCount.textContent = terms.length || selectedClientCategory !== 'All' ? `Showing ${visible.length} matching entries` : '';
     document.querySelector('#client-empty').hidden = matches.length !== 0;
     showAllClients.hidden = matches.length <= initialClientCount;
     showAllClients.setAttribute('aria-expanded', String(allClientsVisible));
