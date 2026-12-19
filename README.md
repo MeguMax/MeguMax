@@ -10,17 +10,17 @@ Based in **Ukraine**. Open to remote work and discussing relocation within Europ
 
 ## Three main engineering cases
 
-### 1. Upwork workflow platform
+### 1. Agency Assistant: AI sales platform for an Upwork agency
 
-[![Upwork workflow platform — conceptual cover](assets/portfolio/upwork-cover-v2.png)](case-studies/integration-platform.md)
+[![Agency Assistant — conceptual cover](assets/portfolio/upwork-cover-v2.png)](case-studies/integration-platform.md)
 
-I built a single workspace for finding relevant opportunities, reusing project evidence and reviewing AI-assisted proposal drafts before delivery.
+I built and run the internal platform an Upwork agency uses for its sales work. It finds matching jobs, assesses them with AI, prepares proposal drafts from approved project evidence, sends reviewed proposals through Upwork and keeps client conversations in one inbox.
 
-**User problem:** Preparing a proposal requires the job details, the right work profile, relevant project examples and a draft that someone has checked. Those details can change while preparation is running. The operator needs to see what was used and keep their corrections when a background task finishes.
+**User problem:** A small sales team has to watch several saved searches, decide which jobs are worth the Connects, write a letter that cites real work, send it from the right account and notice when a client answers. Job details change while a draft is being prepared, and a duplicated or misdirected proposal costs money and reputation. The team needs to see what each draft was based on, keep their corrections when a background task finishes and know whether a proposal was delivered.
 
-**Practical benefit:** Operators can find a job, reuse relevant evidence and review a draft in one place. Each draft retains its source references, and manual corrections stay separate from the original AI output. If preparation stops or a remote result is uncertain, the operator can see that state and check before repeating an action.
+**Practical benefit:** New jobs arrive from scanners and email alerts already assessed, each with a written reason and a draft that points to the project records behind its claims. A reviewer edits the text and sends it in one step, and manual corrections stay separate from the original AI output. Client replies appear in a shared inbox with a Telegram notice; the same screen offers reply drafts and follow-up plans. If preparation stops or a send cannot be confirmed, the job shows that state and waits for a person instead of being retried. The owner follows the funnel from job found to contract in a report fed by the platform.
 
-**Implementation:** JavaScript ES modules · Node.js 20+ · Express5 · PostgreSQL/pg · Model Context Protocol SDK · OAuth2.1/PKCE.
+**Implementation:** JavaScript ES modules · Node.js 20+ · Express5 · PostgreSQL/pg · React · TypeScript.
 
 [Architecture, decisions and screenshots](case-studies/integration-platform.md)
 

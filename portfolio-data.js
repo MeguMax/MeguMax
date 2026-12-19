@@ -1,5 +1,5 @@
 window.PORTFOLIO = {
-  "updated": "7 November 2026",
+  "updated": "19 December 2026",
   "profile": {
     "name": "Artem Serdiuk",
     "title": "Backend & Full-Stack Engineer",
@@ -15,26 +15,53 @@ window.PORTFOLIO = {
   "featured": [
     {
       "id": "upwork",
-      "title": "Upwork workflow platform",
-      "eyebrow": "Proposal preparation",
-      "summary": "I built a single workspace for finding relevant opportunities, reusing project evidence and reviewing AI-assisted proposal drafts before delivery.",
-      "problem": "Preparing a proposal requires the job details, the right work profile, relevant project examples and a draft that someone has checked. Those details can change while preparation is running. The operator needs to see what was used and keep their corrections when a background task finishes.",
-      "benefit": "Operators can find a job, reuse relevant evidence and review a draft in one place. Each draft retains its source references, and manual corrections stay separate from the original AI output. If preparation stops or a remote result is uncertain, the operator can see that state and check before repeating an action.",
+      "title": "Agency Assistant: AI sales platform for an Upwork agency",
+      "eyebrow": "Upwork sales workflow",
+      "summary": "I built and run the internal platform an Upwork agency uses for its sales work. It finds matching jobs, assesses them with AI, prepares proposal drafts from approved project evidence, sends reviewed proposals through Upwork and keeps client conversations in one inbox.",
+      "problem": "A small sales team has to watch several saved searches, decide which jobs are worth the Connects, write a letter that cites real work, send it from the right account and notice when a client answers. Job details change while a draft is being prepared, and a duplicated or misdirected proposal costs money and reputation. The team needs to see what each draft was based on, keep their corrections when a background task finishes and know whether a proposal was delivered.",
+      "benefit": "New jobs arrive from scanners and email alerts already assessed, each with a written reason and a draft that points to the project records behind its claims. A reviewer edits the text and sends it in one step, and manual corrections stay separate from the original AI output. Client replies appear in a shared inbox with a Telegram notice; the same screen offers reply drafts and follow-up plans. If preparation stops or a send cannot be confirmed, the job shows that state and waits for a person instead of being retried. The owner follows the funnel from job found to contract in a report fed by the platform.",
       "benefitLabel": "Practical benefit",
-      "role": "Independent developer — backend, operator UI, integrations, testing and release tooling",
+      "role": "Independent developer — backend, operator UI, integrations, analytics warehouse, testing, releases and production support",
       "stack": [
         "JavaScript ES modules",
         "Node.js 20+",
         "Express5",
         "PostgreSQL/pg",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Upwork GraphQL API",
         "Model Context Protocol SDK",
         "OAuth2.1/PKCE",
         "OpenAI Responses API",
         "Zod/JSON Schema",
+        "Telegram Bot API",
+        "IMAP email intake",
+        "Looker Studio",
         "HTML/CSS and vanilla JavaScript",
         "Docker"
       ],
       "decisions": [
+        {
+          "title": "Search the way the API actually behaves",
+          "text": "Real requests showed that boolean operators work only in capitals, that matching is looser than the query reads and that one rate filter silently drops jobs with no stated rate. Scanners therefore send a tested query and keep their own versioned rules for budget, client history and countries as the guarantee. A test search shows what a change would return without saving anything, and search sightings are stored apart from fully read job details so a partial result cannot replace authoritative fields."
+        },
+        {
+          "title": "Make long-running preparation reproducible",
+          "text": "Added a durable run ledger with pinned input and policy hashes, version checks, ownership and ordered stages. Interrupted runs remain visible. A draft can be traced back to the specific job facts, profile, rule version and portfolio evidence used to create it."
+        },
+        {
+          "title": "Validate AI output against server-owned evidence",
+          "text": "The model selects permitted evidence identifiers. The server resolves the original quotes and applies domain rules after schema validation. Unsupported experience, missing sources and unknown commitments remain blocked or explicitly unknown; human corrections are stored separately from original model output. The team's corrections feed back in two ways: they calibrate later assessments, and rule changes proposed by the AI take effect only after a person approves them."
+        },
+        {
+          "title": "Separate preparation, approval and remote delivery",
+          "text": "Built immutable application packages, account-scoped previews, duplicate-send locks and delivery states that distinguish acknowledgement, verified delivery and unknown outcomes. A saved claim pins the job before the request leaves, and delivery is confirmed by reading the proposal back from Upwork. An explicit refusal, such as an insufficient Connects balance, releases the job once a fresh read confirms nothing was delivered; an unconfirmed result keeps it locked until someone checks. The UI preserves unsaved manual text and rejects stale asynchronous responses."
+        },
+        {
+          "title": "Notice a client's reply and answer from one place",
+          "text": "After one first reply was noticed 17 hours late, new conversations get priority and the newest ones are checked every minute; the Telegram notice names the client, the job and the message. The inbox links each conversation to its job, drafts replies from the team's notes, keeps follow-up plans and creates Upwork meeting requests through a preview-and-confirm step."
+        },
         {
           "title": "Bind authentication to the correct connection",
           "text": "Implemented OAuth discovery and PKCE, encrypted per-connection token storage, account-to-connection routing and single-flight refresh. Concurrent requests share the same refresh operation instead of racing a rotating refresh token."
@@ -44,20 +71,16 @@ window.PORTFOLIO = {
           "text": "Used transactional PostgreSQL updates, a locked metadata row and revision-aware snapshots. If a COMMIT response becomes ambiguous, the store stops and requires reconciliation instead of silently falling back to old JSON or replaying a write."
         },
         {
-          "title": "Make long-running preparation reproducible",
-          "text": "Added a durable run ledger with pinned input and policy hashes, version checks, ownership and ordered stages. Interrupted runs remain visible. A draft can be traced back to the specific job facts, profile, rule version and portfolio evidence used to create it."
+          "title": "Keep memory and the event loop bounded as data grows",
+          "text": "The saved state grew to hundreds of megabytes, and code that read or rewrote all of it stalled requests and could exhaust the heap. I replaced those paths with scoped reads and writes that touch one record and an allow-list of fields inside a single transaction. A log line names any caller that still loads everything, and a stall watcher with CPU profiles found a background poll that blocked the server every 35 seconds."
         },
         {
-          "title": "Validate AI output against server-owned evidence",
-          "text": "The model selects permitted evidence identifiers. The server resolves the original quotes and applies domain rules after schema validation. Unsupported experience, missing sources and unknown commitments remain blocked or explicitly unknown; human corrections are stored separately from original model output."
+          "title": "Keep analytics apart from the application",
+          "text": "Reporting runs on a separate PostgreSQL service with raw, core and report layers, so analytical queries never compete with the application. Hourly and nightly jobs load proposals and jobs through a read-only export route and contracts and payments from Upwork; history back to 2024 was loaded and verified. A read-only role over TLS serves a Looker Studio report: the funnel by month, scanner, freelancer and source, AI versus manual qualification, contracts and revenue."
         },
         {
-          "title": "Preserve richer records during partial refreshes",
-          "text": "Separated complete job details from lower-confidence search observations. Equivalent money formats, reordered lists and contained description snippets do not replace authoritative fields. Meaningful contradictions flag a refresh while preserving the original draft and history."
-        },
-        {
-          "title": "Separate preparation, approval and remote delivery",
-          "text": "Built immutable application packages, account-scoped previews, duplicate-send locks and delivery states that distinguish acknowledgement, verified delivery and unknown outcomes. The UI preserves unsaved manual text and rejects stale asynchronous responses."
+          "title": "Release in small steps with a way back",
+          "text": "Before each production step I compare hashes of the live files with the expected baseline, take a backup and prepare a rollback; afterwards I exercise the changed function on production and restore what the check touched. Heavy checks run in capped disposable containers. When one release reintroduced a whole-state read and the service ran out of memory, the prepared rollback restored it about four minutes later. Since then a new store write is first proven in a throwaway PostgreSQL loaded with a copy of the needed rows, on a network with no outside access."
         }
       ],
       "cover": "assets/portfolio/upwork-cover-v2.png",
@@ -98,20 +121,28 @@ window.PORTFOLIO = {
       ],
       "validation": [
         {
-          "title": "5,388 passing tests",
-          "text": "Saved regression run dated 6 November 2026. A separate, overlapping Linux run passed 1,987 tests with outbound networking disabled; the counts are not added."
+          "title": "6,054 passing tests",
+          "text": "Local run of the main suite dated 19 December 2026, 6,055 tests in total. The earlier saved run of 6 November 2026 recorded 5,388 passing tests."
+        },
+        {
+          "title": "200+ logged production deploys in 15 days",
+          "text": "Between 5 and 19 December 2026 the deploy log records more than 200 numbered steps with what changed and how it was checked. In the later steps a restart reported healthy in about eight seconds."
+        },
+        {
+          "title": "In daily use by the agency",
+          "text": "As of 19 December 2026 the platform had recorded 12,000+ job postings and about 3,900 AI preparation runs since 23 October, and 88 proposals had been delivered with the result verified by reading it back from Upwork. These are internal records, not outcome claims."
         },
         {
           "title": "A bounded performance experiment",
           "text": "For one saved record, payload size changed from 545,987 to 71,343 bytes. Median read time changed from 2,300.4 to 1,325.7 ms across three GET requests before and after. This is a single-record comparison, not a production-wide benchmark."
         }
       ],
-      "boundary": "The platform prepares and reviews work with guarded provider operations. A prepared package, acknowledged request and independently verified remote result remain separate states. Shared operator authentication and process-local coordination are current architectural constraints.",
+      "boundary": "Proposals leave only through Upwork's own interfaces. A person reviews each one, except on one email-alert route where the team approved automatic sending under fixed rules; automatic sending per scanner is built but switched off. A prepared package, an acknowledged request and an independently verified remote result remain separate states. Shared operator authentication and a single application instance with process-local coordination are current architectural constraints. Win rates and revenue are not claimed.",
       "source": {
         "href": "https://github.com/MeguMax/MeguMax/blob/main/case-studies/integration-platform.md",
         "label": "Read the engineering case"
       },
-      "sourceNote": "Application source is private. This public case describes a sanitized architecture.",
+      "sourceNote": "Application source is private. This public case describes a sanitized architecture; screenshots use synthetic data.",
       "md": "integration-platform.md"
     },
     {
